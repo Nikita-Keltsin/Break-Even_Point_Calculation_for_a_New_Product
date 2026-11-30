@@ -84,7 +84,7 @@ docker compose exec -T postgres psql -v ON_ERROR_STOP=1 -U postgres -d breakeven
 
 ## Дополнительное задание по асинхронному повороту
 
-Примените `migrations/006_model_rotation.sql` после миграций ветки `extra-db-indexes`. Запустите сервис поворота NestJS на порту 3100. Для совместного запуска укажите одинаковый `ROTATION_KEY` у Go и NestJS и при необходимости задайте `ROTATION_URL` для Go.
+Примените `migrations/006_model_rotation.sql` после миграций ветки `extra-db-indexes`. Запустите [сервис поворота NestJS](https://github.com/Nikita-Keltsin/Break-Even_Point_Rotation_Service) на порту 3100. Для совместного запуска укажите одинаковый `ROTATION_KEY` у Go и NestJS и при необходимости задайте `ROTATION_URL` для Go.
 
 `GET /api/breakeven_point/feed?next=true` ставит поворот в очередь. Через 5–10 с NestJS отправляет новые углы и прочитанную версию в `PUT /internal/costs/{id}/rotation`. Этот адрес предназначен для внутреннего доступа. Клиент читает результат через `GET /api/breakeven_point/feed/{id}`.
 

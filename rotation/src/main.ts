@@ -32,8 +32,13 @@ class RotationService {
     await delay(randomInt(5000, 10001))
     const result = await fetch(`${mainURL}/internal/costs/${id}/rotation`, {
       method: 'PUT',
-      headers: { 'Content-Type': 'application/json', 'X-Rotation-Key': key },
-      body: JSON.stringify({ angle_x: (angle_x + 45) % 360, angle_y: (angle_y + 75) % 360, rotation_version }),
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        key,
+        angle_x: (angle_x + 45) % 360,
+        angle_y: (angle_y + 75) % 360,
+        rotation_version,
+      }),
       signal: AbortSignal.timeout(3000),
     })
     if (result.status === 409) {

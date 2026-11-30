@@ -545,6 +545,9 @@ const docTemplate = `{
         },
         "/internal/costs/{id}/rotation": {
             "put": {
+                "consumes": [
+                    "application/json"
+                ],
                 "tags": [
                     "rotation"
                 ],
@@ -558,11 +561,13 @@ const docTemplate = `{
                         "required": true
                     },
                     {
-                        "type": "string",
-                        "description": "Ключ межсервисного вызова",
-                        "name": "X-Rotation-Key",
-                        "in": "header",
-                        "required": true
+                        "description": "Ключ, углы и текущая версия",
+                        "name": "body",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/api.SaveRotationRequest"
+                        }
                     }
                 ],
                 "responses": {
@@ -871,6 +876,29 @@ const docTemplate = `{
                 },
                 "username": {
                     "type": "string"
+                }
+            }
+        },
+        "api.SaveRotationRequest": {
+            "type": "object",
+            "required": [
+                "angle_x",
+                "angle_y",
+                "key",
+                "rotation_version"
+            ],
+            "properties": {
+                "angle_x": {
+                    "type": "integer"
+                },
+                "angle_y": {
+                    "type": "integer"
+                },
+                "key": {
+                    "type": "string"
+                },
+                "rotation_version": {
+                    "type": "integer"
                 }
             }
         },

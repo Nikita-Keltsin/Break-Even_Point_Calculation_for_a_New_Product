@@ -198,6 +198,22 @@ definitions:
     - password
     - username
     type: object
+  api.SaveRotationRequest:
+    properties:
+      angle_x:
+        type: integer
+      angle_y:
+        type: integer
+      key:
+        type: string
+      rotation_version:
+        type: integer
+    required:
+    - angle_x
+    - angle_y
+    - key
+    - rotation_version
+    type: object
   api.UserJSON:
     properties:
       id:
@@ -561,17 +577,20 @@ paths:
       - users
   /internal/costs/{id}/rotation:
     put:
+      consumes:
+      - application/json
       parameters:
       - description: ID вида затрат
         in: path
         name: id
         required: true
         type: integer
-      - description: Ключ межсервисного вызова
-        in: header
-        name: X-Rotation-Key
+      - description: Ключ, углы и текущая версия
+        in: body
+        name: body
         required: true
-        type: string
+        schema:
+          $ref: '#/definitions/api.SaveRotationRequest'
       responses:
         "204":
           description: результат сохранён
